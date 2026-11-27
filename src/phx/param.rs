@@ -10,7 +10,7 @@ pub struct ParameterReceiverBase {
 #[repr(C)]
 struct ParameterReceiverBaseVtable {
     /// Releases the resources that may have been acquired.
-    pub destroy: extern "C" fn(*mut ParameterReceiverBase),
+    pub destruct: extern "C" fn(*mut ParameterReceiverBase),
 
     /// Deallocates the memory reserved for `this`.
     pub delete: extern "C" fn(*mut ParameterReceiverBase),

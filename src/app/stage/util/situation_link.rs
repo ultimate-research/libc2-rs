@@ -122,7 +122,7 @@ impl StageSituationBase {
 
 #[repr(C)]
 struct StageSituationBaseVtable {
-    pub destroy: extern "C" fn(*mut StageSituationBase),
+    pub destruct: extern "C" fn(*mut StageSituationBase),
     pub delete: extern "C" fn(*mut StageSituationBase),
     pub update: extern "C" fn(*mut StageSituationBase),
     pub is_situation: extern "C" fn(*const StageSituationBase) -> bool,

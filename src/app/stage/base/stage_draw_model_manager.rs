@@ -58,7 +58,7 @@ impl StageDrawModelManager {
 
 #[repr(C)]
 struct StageDrawModelManagerVtable {
-    destroy: extern "C" fn(*mut StageDrawModelManager),
+    destruct: extern "C" fn(*mut StageDrawModelManager),
     delete: extern "C" fn(*mut StageDrawModelManager),
     init: extern "C" fn(*mut StageDrawModelManager, usize),
     _18: extern "C" fn(*mut StageDrawModelManager, bool),

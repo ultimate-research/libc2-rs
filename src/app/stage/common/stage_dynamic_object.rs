@@ -61,7 +61,7 @@ pub struct StageDynamicObject {
 
 #[repr(C)]
 struct StageDynamicObjectVtable {
-    destroy: extern "C" fn(*mut StageDynamicObject),
+    destruct: extern "C" fn(*mut StageDynamicObject),
     delete: extern "C" fn(*mut StageDynamicObject),
 }
 

@@ -32,7 +32,7 @@ impl StageLevelData {
 
 #[repr(C)]
 struct StageLevelDataVtable {
-    destroy: extern "C" fn(*mut StageLevelData),
+    destruct: extern "C" fn(*mut StageLevelData),
     delete: extern "C" fn(*mut StageLevelData),
     init: extern "C" fn(*mut StageLevelData, usize),
     _18: usize,

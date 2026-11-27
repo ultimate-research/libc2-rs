@@ -355,7 +355,7 @@ struct StageBaseVtable {
     _2a0: [usize; 52], // __cxa_deleted_virtual
 
     /// Releases the resources that may have been acquired.
-    pub destroy: extern "C" fn(*mut StageBase),
+    pub destruct: extern "C" fn(*mut StageBase),
 
     /// Deallocates the memory reserved for `this`.
     pub delete: extern "C" fn(*mut StageBase),
