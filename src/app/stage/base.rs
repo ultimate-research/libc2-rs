@@ -54,7 +54,7 @@ pub struct StageBase {
 #[cfg(feature = "impl")]
 impl StageBase {
     /// Creates a new `StageBase` in place.
-    fn create(&mut self, create_param: &StageCreateParam) {
+    fn construct(&mut self, create_param: &StageCreateParam) {
         #[skyline::from_offset(0x25D3210)]
         fn inner(this: *mut StageBase, create_param: &StageCreateParam);
 

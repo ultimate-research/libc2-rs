@@ -11,18 +11,18 @@ pub struct StageSituationLink {
 #[cfg(feature = "impl")]
 impl StageSituationLink {
     /// Creates a new `StageSituationLink`.
-    pub fn new(param: &StageSituationLinkCreateParam) -> Self {
+    pub fn new(create_param: &StageSituationLinkCreateParam) -> Self {
         let mut this = core::mem::MaybeUninit::<Self>::uninit();
 
         // SAFETY: The C++ constructor will initialize the object for us.
         unsafe {
-            this.assume_init_mut().create(param);
+            this.assume_init_mut().construct(create_param);
             this.assume_init()
         }
     }
 
     /// Creates a new `StageSituationLink` in place.
-    fn create(&mut self, create_param: &StageSituationLinkCreateParam) {
+    fn construct(&mut self, create_param: &StageSituationLinkCreateParam) {
         #[skyline::from_offset(0x317BC20)]
         fn inner(this: *mut StageSituationLink, create_param: &StageSituationLinkCreateParam);
 

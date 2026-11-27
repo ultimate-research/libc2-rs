@@ -61,13 +61,13 @@ impl StageColorCorrectionController {
 
         // SAFETY: The C++ constructor will initialize the object for us.
         unsafe {
-            this.assume_init_mut().create(stage_base, loop_length);
+            this.assume_init_mut().construct(stage_base, loop_length);
             this.assume_init()
         }
     }
 
     /// Creates a new `StageColorCorrectionController` in place.
-    fn create(&mut self, stage_base: *const StageBase, loop_length: i32) {
+    fn construct(&mut self, stage_base: *const StageBase, loop_length: i32) {
         #[skyline::from_offset(0x317CF10)]
         fn inner(
             this: *mut StageColorCorrectionController,
