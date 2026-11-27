@@ -7,7 +7,7 @@ use crate::{app::StageBase, cpp, lib::Color4f};
 /// ```ignore (pseudocode)
 /// use libc2::app::StageColorCorrectionController;
 ///
-/// pub fn pre_setup(&mut self) {
+/// pub fn post_setup(&mut self) {
 ///     self.color_correction_controller = StageColorCorrectionController::new(
 ///         &self.base,
 ///         self.stage_data.color_correction_loop_length,

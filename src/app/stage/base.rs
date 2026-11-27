@@ -304,28 +304,28 @@ struct StageBaseVtable {
     // TODO
     pub set_vision: extern "C" fn(*mut StageBase, StageVisionMessageKind),
 
-    // TODO
-    pub _220: extern "C" fn(*const StageBase, u32) -> i32,
+    // TODO: `get_work_i32`?
+    pub _220: extern "C" fn(*const StageBase, i32) -> i32,
 
-    // TODO
-    pub _228: extern "C" fn(*mut StageBase, u32, i32),
+    // TODO: `set_work_i32`?
+    pub _228: extern "C" fn(*mut StageBase, i32, i32),
 
-    // TODO
-    pub _230: extern "C" fn(*const StageBase, u32) -> f32,
+    // TODO: `get_work_f32`?
+    pub _230: extern "C" fn(*const StageBase, i32) -> f32,
 
-    // TODO
-    pub _238: extern "C" fn(*mut StageBase, u32, f32),
+    // TODO: `set_work_f32`?
+    pub _238: extern "C" fn(*mut StageBase, i32, f32),
 
-    // TODO
-    pub _240: extern "C" fn(*const StageBase, u32) -> Vector3f,
+    // TODO: `get_work_vector`?
+    pub _240: extern "C" fn(*const StageBase, i32) -> Vector3f,
 
-    // TODO
-    pub _248: extern "C" fn(*mut StageBase, u32, &Vector3f),
+    // TODO: `set_work_vector`?
+    pub _248: extern "C" fn(*mut StageBase, i32, &Vector3f),
 
     _250: usize, // Never overriden, possibly unused.
 
     // TODO
-    pub _258: extern "C" fn(*mut StageBase, u32, *mut c_void),
+    pub _258: extern "C" fn(*mut StageBase, i32, *mut c_void),
 
     // TODO
     pub _260: extern "C" fn(*const StageBase) -> *const c_void,
@@ -361,22 +361,22 @@ struct StageBaseVtable {
     pub delete: extern "C" fn(*mut StageBase),
 
     // TODO
-    pub _450: extern "C" fn(*mut StageBase),
+    pub destroy: extern "C" fn(*mut StageBase),
 
     // TODO
-    pub _458: extern "C" fn(*mut StageBase),
+    pub finalize: extern "C" fn(*mut StageBase),
 
     // TODO
     pub create_related_move_floor:
         extern "C" fn(*const StageBase, *const c_char, *const StageDynamicObject) -> [u8; 17],
 
-    // TODO
+    // TODO: `deavtivate_battle_object_stage_gimmick`?
     pub _468: extern "C" fn(*mut StageBase),
 
-    // TODO
+    // TODO: `pre_reset_stage`?
     pub _470: extern "C" fn(*mut StageBase),
 
-    // TODO
+    // TODO: `post_reset_stage`?
     pub _478: extern "C" fn(*mut StageBase),
 
     // TODO
@@ -415,17 +415,17 @@ struct StageBaseVtable {
     // TODO
     pub _4d8: extern "C" fn(*const StageBase) -> *mut c_void,
 
-    // TODO: Related to setup.
-    pub _4e0: extern "C" fn(*mut StageBase),
+    // TODO
+    pub pre_setup: extern "C" fn(*mut StageBase),
 
-    // TODO: Related to setup.
-    pub _4e8: extern "C" fn(*mut StageBase),
+    // TODO
+    pub post_setup: extern "C" fn(*mut StageBase),
 
-    // TODO: Related to setup.
-    pub _4f0: extern "C" fn(*mut StageBase),
+    // TODO
+    pub add_battle_object_stage_gimmick: extern "C" fn(*mut StageBase),
 
-    // TODO: Related to setup.
-    pub _4f8: extern "C" fn(*mut StageBase),
+    // TODO
+    pub add_battle_object_stage_gimmick_post_process: extern "C" fn(*mut StageBase),
 
     /// Updates the state of the `StageBase` before most other battle logic processing occurs.
     pub pre_update: extern "C" fn(*mut StageBase, f32),
@@ -452,11 +452,21 @@ struct StageBaseVtable {
     _548: usize,
     _550: usize,
     _558: usize,
-    _560: usize,
-    _568: usize,
-    _570: usize,
-    _578: usize,
-    _580: usize,
+
+    // TODO
+    pub setup_collision: extern "C" fn(*mut StageBase),
+
+    // TODO
+    pub setup_model: extern "C" fn(*mut StageBase),
+
+    // TODO
+    pub setup_motion: extern "C" fn(*mut StageBase),
+
+    // TODO
+    pub setup_effect: extern "C" fn(*mut StageBase),
+
+    // TODO
+    pub setup_sound: extern "C" fn(*mut StageBase),
 
     // TODO
     pub get_damage_floor_data: extern "C" fn(*const StageBase, u32, &mut c_void) -> bool,
