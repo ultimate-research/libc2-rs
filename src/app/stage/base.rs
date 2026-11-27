@@ -547,28 +547,37 @@ impl ops::DerefMut for StageBaseStorage {
 /// The set of parameters corresponding to creating a new [`StageBase`].
 #[repr(C)]
 pub struct StageCreateParam {
+    /// A copy of the corresponding array element from [`GlobalParameter`].
     pub global_stage_parameter: GlobalStageParameter,
-    _b0: i32,
-    _b8: usize,
-    _c0: bool,
-    _c1: bool,
+
+    /// The array index of the corresponding stage instance in `StageManager`.
+    pub work_index: i32,
+
+    /// The consecutive stage creation number.
+    pub create_no: usize,
+
+    /// Determines if this stage was created as a result of a Stage Morph.
+    pub is_transition: bool,
+
+    /// Determines if this stage was created as a result of a Sudden Death.
+    pub is_sudden_death: bool,
 }
 
 impl StageCreateParam {
     /// Creates a new `StageCreateParam`.
     pub const fn new(
         global_stage_parameter: &GlobalStageParameter,
-        param_2: i32,
-        param_3: usize,
-        param_4: bool,
-        param_5: bool,
+        work_index: i32,
+        create_no: usize,
+        is_transition: bool,
+        is_sudden_death: bool,
     ) -> Self {
         Self {
             global_stage_parameter: *global_stage_parameter,
-            _b0: param_2,
-            _b8: param_3,
-            _c0: param_4,
-            _c1: param_5,
+            work_index,
+            create_no,
+            is_transition,
+            is_sudden_death,
         }
     }
 }
@@ -924,9 +933,9 @@ mod tests {
 
         assert_eq!(size_of::<StageCreateParam>(), 0xC8);
         assert_eq!(offset_of!(StageCreateParam, global_stage_parameter), 0x0);
-        assert_eq!(offset_of!(StageCreateParam, _b0), 0xB0);
-        assert_eq!(offset_of!(StageCreateParam, _b8), 0xB8);
-        assert_eq!(offset_of!(StageCreateParam, _c0), 0xC0);
-        assert_eq!(offset_of!(StageCreateParam, _c1), 0xC1);
+        assert_eq!(offset_of!(StageCreateParam, work_index), 0xB0);
+        assert_eq!(offset_of!(StageCreateParam, create_no), 0xB8);
+        assert_eq!(offset_of!(StageCreateParam, is_transition), 0xC0);
+        assert_eq!(offset_of!(StageCreateParam, is_sudden_death), 0xC1);
     }
 }
