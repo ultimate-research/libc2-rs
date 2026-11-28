@@ -6,7 +6,8 @@ use core::{
 
 use crate::{
     app::{
-        GlobalStageParameter, StageDynamicObject, StageGroundCrackParam, StageID, grcol::AttrType,
+        GlobalStageParameter, StageDynamicObject, StageGroundCrackParam, StageID,
+        StageKumiteItemBaseController, grcol::AttrType,
     },
     cpp,
     lib::Rect,
@@ -510,7 +511,7 @@ pub struct StageBattleBase {
     pub camera_path: cpp::UniquePtr<()>,
     pub camera_path_frame: f32,
     pub camera_path_model: cpp::Vector<()>,
-    pub kumite_item_base_controller: cpp::UniquePtr<()>,
+    pub kumite_itembase_controller: cpp::UniquePtr<StageKumiteItemBaseController>,
 }
 
 /// A numeric identifier for an alternative form of a stage.
@@ -929,7 +930,7 @@ mod tests {
         assert_eq!(offset_of!(StageBattleBase, camera_path), 0x740);
         assert_eq!(offset_of!(StageBattleBase, camera_path_frame), 0x748);
         assert_eq!(offset_of!(StageBattleBase, camera_path_model), 0x750);
-        assert_eq!(offset_of!(StageBattleBase, kumite_item_base_controller), 0x768);
+        assert_eq!(offset_of!(StageBattleBase, kumite_itembase_controller), 0x768);
 
         assert_eq!(size_of::<StageCreateParam>(), 0xC8);
         assert_eq!(offset_of!(StageCreateParam, global_stage_parameter), 0x0);
