@@ -4,6 +4,7 @@ use core::{
 };
 
 use crate::{
+    app::StageGroundEdgeCollection,
     cpp,
     lib::FixedBaseString64,
     phx::{Hash40, Vector3f},
@@ -44,7 +45,7 @@ pub struct StageDynamicObject {
     pub joint_name: FixedBaseString64,
 
     /// The pointer to a collection of dynamic ground collision objects and their cliff objects.
-    pub ground_edge_collection: cpp::UniquePtr<()>, // StageGroundEdgeCollection
+    pub ground_edge_collection: cpp::UniquePtr<StageGroundEdgeCollection>,
 
     /// The hashed file path to the LVD file containing the dynamic object.
     pub resource_path: Hash40,
@@ -61,8 +62,8 @@ pub struct StageDynamicObject {
 
 #[repr(C)]
 struct StageDynamicObjectVtable {
-    destruct: extern "C" fn(*mut StageDynamicObject),
-    delete: extern "C" fn(*mut StageDynamicObject),
+    pub destruct: extern "C" fn(*mut StageDynamicObject),
+    pub delete: extern "C" fn(*mut StageDynamicObject),
 }
 
 #[repr(C)]
