@@ -1,3 +1,5 @@
+use core::ffi::c_void;
+
 use crate::{
     app::{GlobalStageParameter, StageBase, StageDrawModel},
     cpp,
@@ -58,11 +60,11 @@ impl StageDrawModelManager {
 
 #[repr(C)]
 struct StageDrawModelManagerVtable {
-    destruct: extern "C" fn(*mut StageDrawModelManager),
-    delete: extern "C" fn(*mut StageDrawModelManager),
-    init: extern "C" fn(*mut StageDrawModelManager, usize),
-    _18: extern "C" fn(*mut StageDrawModelManager, bool),
-    _20: extern "C" fn(*mut StageDrawModelManager, bool),
+    pub destruct: extern "C" fn(*mut StageDrawModelManager),
+    pub delete: extern "C" fn(*mut StageDrawModelManager),
+    pub setup: extern "C" fn(*mut StageDrawModelManager, &c_void),
+    pub destroy: extern "C" fn(*mut StageDrawModelManager, bool),
+    pub finalize: extern "C" fn(*mut StageDrawModelManager, bool),
     _28: extern "C" fn(*mut StageDrawModelManager, usize),
 }
 
