@@ -10,7 +10,7 @@ use super::StageData;
 pub struct StageBattleFieldL {
     pub base: StageBaseStorage,
     pub stage_data: StageData,
-    pub stage_data_work: *const StageData,
+    pub stage_data_work: *mut StageData,
     pub color_correction_controller: cpp::UniquePtr<StageColorCorrectionController>,
 }
 

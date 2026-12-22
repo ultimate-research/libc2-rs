@@ -10,7 +10,7 @@ use super::StageData;
 pub struct StageStaffroll {
     pub base: StageBaseStorage,
     pub stage_data: StageData,
-    pub stage_data_work: *const StageData,
+    pub stage_data_work: *mut StageData,
     pub _768: cpp::UniquePtr<()>,
     pub _770: *mut StageDrawModel,
     pub _778: bool,
