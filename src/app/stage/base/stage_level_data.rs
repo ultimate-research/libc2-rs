@@ -1,4 +1,4 @@
-use core::slice;
+use core::{ffi::c_void, slice};
 
 use crate::{
     app::{StageDynamicObject, StageInstancedObject},
@@ -32,10 +32,10 @@ impl StageLevelData {
 
 #[repr(C)]
 struct StageLevelDataVtable {
-    destruct: extern "C" fn(*mut StageLevelData),
-    delete: extern "C" fn(*mut StageLevelData),
-    init: extern "C" fn(*mut StageLevelData, usize),
-    _18: usize,
+    pub destruct: extern "C" fn(*mut StageLevelData),
+    pub delete: extern "C" fn(*mut StageLevelData),
+    pub setup: extern "C" fn(*mut StageLevelData, &c_void),
+    pub finalize: extern "C" fn(*mut StageLevelData, bool),
     _20: usize,
     _28: usize,
     _30: usize,
